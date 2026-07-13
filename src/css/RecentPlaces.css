@@ -1,0 +1,60 @@
+/* RecentPlaces Container */
+.recent-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.recent-container h3 {
+  font-size: 1.2rem;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+/* Individual Card Styling */
+.recent-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 15px 20px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recent-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon, City and Temp Styling */
+.recent-card img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.city-info {
+  margin-left: 15px;
+  flex: 1;
+}
+
+.city-info p {
+  margin: 0;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.city-info .sub-text {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.temp-right {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0ea5e9;
+}

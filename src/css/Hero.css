@@ -1,0 +1,73 @@
+.hero-container {
+  background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+              url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=2000');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 0 0 40px 40px;
+}
+
+.brand-header { 
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px; 
+}
+
+.weather-report-label {
+  font-size: 0.8rem;
+  color: #e879f9; 
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: -5px; 
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.brand-logo {
+  font-size: 4.5rem; 
+  font-weight: 900;
+  color: white;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #fff, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-search { width: 100%; max-width: 700px; }
+.hero-search .search-box {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1) !important;
+  padding: 10px !important;
+  border-radius: 60px !important;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.hero-search .search-box input { font-size: 1.3rem !important; color: white !important; padding: 10px 20px !important; }
+.hero-search .search-box button {
+  padding: 15px 40px !important;
+  font-size: 1.2rem !important;
+  border-radius: 50px !important;
+  background: #e879f9 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  border: none !important;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.weather-display { margin-top: 30px; color: white; display: flex; flex-direction: column; align-items: center; }
+.weather-display h1 { font-size: 5rem; margin: 10px 0; background: linear-gradient(to bottom, #ffffff, #94a3b8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.weather-desc { font-size: 1.3rem; opacity: 0.9; margin-bottom: 20px; }
+.weather-extra { display: flex; gap: 30px; margin-top: 20px; }
+.extra-box { background: rgba(255, 255, 255, 0.05); padding: 15px 25px; border-radius: 20px; text-align: center; }
+.extra-box p { font-size: 1.2rem; font-weight: bold; margin: 5px 0 0 0; }

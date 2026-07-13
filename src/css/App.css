@@ -1,0 +1,36 @@
+/* css/App.css */
+body {
+  margin: 0;
+  padding: 0;
+  /* Smooth Modern Gradient */
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Chart aur components ke liye Glassmorphism effect */
+.chart-wrapper {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  width: 90%;
+  max-width: 800px;
+}
+
+/* Responsive adjustements */
+@media (max-width: 600px) {
+  .chart-wrapper {
+    width: 95%;
+  }
+}

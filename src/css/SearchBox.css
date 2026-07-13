@@ -1,0 +1,22 @@
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff; /* White background */
+  padding: 10px 20px;
+  border-radius: 50px; /* Rounded look */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Halka shadow taaki dikhe */
+  border: 1px solid #e2e8f0; /* Light border */
+  width: 100%;
+  max-width: 400px; /* Limit width */
+  margin: 0 auto;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 16px;
+  background: transparent;
+  color: #1e293b; /* Dark text */
+}
