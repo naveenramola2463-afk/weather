@@ -1,0 +1,161 @@
+.weather-icon-wrap {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ---------- Sunny / Clear ---------- */
+.sun-scene {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-core {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.6);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  animation: spin 12s linear infinite;
+}
+
+.sun-rays span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 14px;
+  background: #fbbf24;
+  border-radius: 2px;
+  transform-origin: center 35px;
+  margin-left: -1.5px;
+  margin-top: -35px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ---------- Cloudy / Rain / Thunder / Snow ---------- */
+.cloud-scene {
+  position: relative;
+  width: 90px;
+  height: 60px;
+}
+
+.cloud-svg {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  animation: drift 4s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.mini-sun {
+  position: absolute;
+  top: 2px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+  z-index: -1;
+}
+
+/* Rain drops */
+.rain-drops {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.drop {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: #60a5fa;
+  border-radius: 2px;
+  animation: fall 1s linear infinite;
+}
+
+.drop-0 { left: 20%; animation-delay: 0s; }
+.drop-1 { left: 35%; animation-delay: 0.2s; }
+.drop-2 { left: 50%; animation-delay: 0.4s; }
+.drop-3 { left: 65%; animation-delay: 0.1s; }
+.drop-4 { left: 78%; animation-delay: 0.3s; }
+.drop-5 { left: 45%; animation-delay: 0.5s; }
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(16px); opacity: 0; }
+}
+
+/* Thunder */
+.bolt {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  animation: flash 1.6s ease-in-out infinite;
+}
+
+@keyframes flash {
+  0%, 90%, 100% { opacity: 0; }
+  92%, 96% { opacity: 1; }
+}
+
+/* Snow */
+.snow-flakes {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.flake {
+  position: absolute;
+  color: #ffffff;
+  font-size: 10px;
+  animation: snowfall 2.5s linear infinite;
+}
+
+.flake-0 { left: 15%; animation-delay: 0s; }
+.flake-1 { left: 30%; animation-delay: 0.5s; }
+.flake-2 { left: 50%; animation-delay: 1s; }
+.flake-3 { left: 65%; animation-delay: 0.3s; }
+.flake-4 { left: 80%; animation-delay: 0.8s; }
+.flake-5 { left: 45%; animation-delay: 1.3s; }
+
+@keyframes snowfall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(18px) rotate(180deg); opacity: 0; }
+}

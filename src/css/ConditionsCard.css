@@ -1,0 +1,88 @@
+.conditions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.conditions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.conditions-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-pill {
+  font-size: 11px;
+  color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.condition-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.condition-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.condition-info {
+  flex: 1;
+}
+
+.condition-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.condition-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.condition-bar {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.condition-bar-fill {
+  height: 100%;
+  background: var(--accent-cyan);
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .conditions-card {
+    gap: 12px;
+  }
+
+  .conditions-title {
+    font-size: 13px;
+  }
+
+  .condition-value {
+    font-size: 13px;
+  }
+
+  .condition-bar {
+    width: 44px;
+  }
+}

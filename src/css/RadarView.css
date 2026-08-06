@@ -1,0 +1,152 @@
+.radar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.radar-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.radar-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.radar-body {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.compass-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    rgba(79, 143, 247, 0.08),
+    transparent 70%
+  );
+}
+
+.compass-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--card-border);
+}
+
+.compass-ring {
+  width: 130px;
+  height: 130px;
+}
+
+.compass-ring-inner {
+  width: 80px;
+  height: 80px;
+}
+
+.compass-needle {
+  position: absolute;
+  color: var(--accent-cyan);
+  transition: transform 0.6s ease;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+}
+
+.compass-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-darker);
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  justify-content: center;
+}
+
+.compass-deg {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.compass-dir {
+  font-size: 10px;
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.compass-label {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.compass-label.n { top: 8px; }
+.compass-label.s { bottom: 8px; }
+.compass-label.e { right: 8px; }
+.compass-label.w { left: 8px; }
+
+.compass-caption {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.radar-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.radar-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.wind-icon {
+  color: var(--accent-blue);
+}
+
+.pressure-icon {
+  color: var(--accent-orange);
+}
+
+.humidity-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rain-icon {
+  color: var(--accent-cyan);
+}
+
+.rain-chance {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}

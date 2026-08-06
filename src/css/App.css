@@ -1,36 +1,139 @@
-/* css/App.css */
+:root,
+[data-theme="dark"] {
+  --bg-dark: #0a0e27;
+  --bg-darker: #060915;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-blur: blur(20px);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --accent-blue: #4f8ff7;
+  --accent-cyan: #38bdf8;
+  --accent-orange: #fbbf24;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --font-main: 'Inter', 'Segoe UI', sans-serif;
+  --page-bg: radial-gradient(circle at top right, #0f1642, var(--bg-dark) 60%);
+  --glass-card-bg: rgba(30, 41, 90, 0.55);
+  --glass-card-border: rgba(79, 143, 247, 0.3);
+}
+
+[data-theme="light"] {
+  --bg-dark: #f4f6fb;
+  --bg-darker: #ffffff;
+  --card-bg: rgba(10, 14, 39, 0.03);
+  --card-border: rgba(10, 14, 39, 0.1);
+  --text-primary: #0a0e27;
+  --text-secondary: rgba(10, 14, 39, 0.85);
+  --text-muted: rgba(10, 14, 39, 0.65);
+  --page-bg: radial-gradient(circle at top right, #e6ecff, var(--bg-dark) 60%);
+  --glass-card-bg: rgba(255, 255, 255, 0.65);
+  --glass-card-border: rgba(79, 143, 247, 0.35);
+}
+
 body {
+  font-family: var(--font-main);
+  background: var(--page-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+* {
   margin: 0;
   padding: 0;
-  /* Smooth Modern Gradient */
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-  min-height: 100vh;
-  font-family: 'Segoe UI', sans-serif;
-  color: white;
+  box-sizing: border-box;
 }
 
-.app-container {
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.glass-card {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-card-border);
+  border-radius: 16px;
+  padding: 20px;
+  transform: translateY(-4px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.3s ease;
+  animation: fadeInUp 0.5s ease both;
+  cursor: pointer;
+}
+
+.glass-card:hover,
+.glass-card:active {
+  transform: translateY(-10px) scale(1.015);
+  border-color: var(--accent-blue);
+  box-shadow: 0 12px 32px rgba(79, 143, 247, 0.18);
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 24px 32px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 20px;
+  gap: 20px;
 }
 
-/* Chart aur components ke liye Glassmorphism effect */
-.chart-wrapper {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 20px;
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  margin-top: 20px;
-  width: 90%;
-  max-width: 800px;
+.dashboard-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
 }
 
-/* Responsive adjustements */
-@media (max-width: 600px) {
-  .chart-wrapper {
-    width: 95%;
+.dashboard-middle {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-top,
+  .dashboard-middle {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-main {
+    padding: 64px 14px 20px;
+    gap: 14px;
+  }
+
+  .dashboard-top,
+  .dashboard-middle {
+    gap: 14px;
+  }
+
+  .hero-topbar {
+  
+    gap: 10px;
+  }
+
+  .glass-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding: 60px 10px 16px;
   }
 }

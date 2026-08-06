@@ -1,37 +1,85 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, Helvetica, sans-serif;
+:root,
+[data-theme="dark"] {
+  --bg-dark: #0a0e27;
+  --bg-darker: #060915;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-blur: blur(20px);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --accent-blue: #4f8ff7;
+  --accent-cyan: #38bdf8;
+  --accent-orange: #fbbf24;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --font-main: 'Inter', 'Segoe UI', sans-serif;
+  --page-bg: radial-gradient(circle at top right, #0f1642, var(--bg-dark) 60%);
 }
 
-body{
-background:#0f172a;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
+[data-theme="light"] {
+  --bg-dark: #f4f6fb;
+  --bg-darker: #ffffff;
+  --card-bg: rgba(10, 14, 39, 0.03);
+  --card-border: rgba(10, 14, 39, 0.08);
+  --text-primary: #0a0e27;
+  --text-secondary: rgba(10, 14, 39, 0.65);
+  --text-muted: rgba(10, 14, 39, 0.45);
+  --page-bg: radial-gradient(circle at top right, #e6ecff, var(--bg-dark) 60%);
 }
 
-.app{
-text-align:center;
-color:white;
+body {
+  font-family: var(--font-main);
+  background: var(--page-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-h1{
-margin-bottom:20px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.loader{
-margin:20px;
-font-size:18px;
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: var(--card-blur);
+  padding: 20px;
 }
 
-.card{
-background:white;
-color:black;
-padding:20px;
-border-radius:15px;
-width:300px;
-margin:auto;
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboard-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.dashboard-middle {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-top,
+  .dashboard-middle {
+    grid-template-columns: 1fr;
+  }
 }

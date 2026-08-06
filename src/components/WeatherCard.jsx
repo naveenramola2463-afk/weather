@@ -1,29 +1,103 @@
-import "../css/WeatherCard.css";
+import { useState, useEffect } from "react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts";
+import "../css/WeatherChart.css";
 
-function WeatherCard({ weather }) {
+const hourlyData = [
+  { time: "6am", temp: 18, rain: 0, wind: 6 },
+  { time: "9am", temp: 20, rain: 0, wind: 8 },
+  { time: "12pm", temp: 23, rain: 10, wind: 12 },
+  { time: "3pm", temp: 24, rain: 20, wind: 14 },
+  { time: "6pm", temp: 22, rain: 40, wind: 10 },
+  { time: "9pm", temp: 19, rain: 5, wind: 7 },
+];
+
+const tabs = [
+  { key: "temp", label: "Temp", color: "#38bdf8", unit: "°" },
+  { key: "rain", label: "Rain", color: "#60a5fa", unit: "%" },
+  { key: "wind", label: "Wind", color: "#facc15", unit: " km/h" },
+];
+
+function WeatherChart({ data }) {
+  const [activeTab, setActiveTab] = useState("temp");
+  const [tickColor, setTickColor] = useState("#8b93b0");
+  const chartData = data || hourlyData;
+  const activeConfig = tabs.find((t) => t.key === activeTab);
+
+  useEffect(() => {
+    const updateColor = () => {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      setTickColor(isDark ? "rgba(255,255,255,0.5)" : "rgba(10,14,39,0.6)");
+    };
+    updateColor();
+
+    const observer = new MutationObserver(updateColor);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="card">
-      <h2>📍 {weather.name}, {weather.sys.country}</h2>
+    <div className="weather-chart-card glass-card">
+      <div className="chart-header">
+        <div>
+          <p className="chart-title">Hourly trend</p>
+          <p className="chart-sub">Morning to evening outlook</p>
+        </div>
 
-      <img
-        src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
-        alt="Weather Icon"
-      />
+        <div className="chart-tabs">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              className={`chart-tab ${activeTab === tab.key ? "active" : ""}`}
+              onClick={() => setActiveTab(tab.key)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <h1>{Math.round(weather.main.temp)}°C</h1>
-
-      <h3>{weather.weather[0].main}</h3>
-
-      <p>📝 {weather.weather[0].description}</p>
-      <p>🤗 Feels Like: {weather.main.feels_like}°C</p>
-      <p>🌡 Min Temp: {weather.main.temp_min}°C</p>
-      <p>🔥 Max Temp: {weather.main.temp_max}°C</p>
-      <p>💧 Humidity: {weather.main.humidity}%</p>
-      <p>🌍 Pressure: {weather.main.pressure} hPa</p>
-      <p>☁ Clouds: {weather.clouds.all}%</p>
-      <p>💨 Wind Speed: {weather.wind.speed} m/s</p>
+      <div className="chart-body">
+        <ResponsiveContainer width="100%" height={180}>
+          <LineChart data={chartData}>
+            <XAxis
+              dataKey="time"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: tickColor, fontSize: 11 }}
+            />
+            <Tooltip
+              contentStyle={{
+                background: "#0f1642",
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: 8,
+                fontSize: 12,
+              }}
+              formatter={(value) => [`${value}${activeConfig.unit}`, activeConfig.label]}
+            />
+            <Line
+              key={activeTab}
+              type="monotone"
+              dataKey={activeTab}
+              stroke={activeConfig.color}
+              strokeWidth={2}
+              dot={{ r: 4, fill: activeConfig.color }}
+              activeDot={{ r: 6 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }
 
-export default WeatherCard;
+export default WeatherChart;
